@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasir Supermarket</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+.container{
+    width:800px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+h2{
+    text-align:center;
+    color:#2c3e50;
+}
+form{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr auto;
+    gap:10px;
+    margin-bottom:20px;
+}
+input{
+    padding:10px;
+}
+button{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+button:hover{
+    background:#218838;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+table th,table td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+.total{
+    margin-top:20px;
+    text-align:right;
+    font-size:22px;
+    font-weight:bold;
+}
+.bayar{
+    margin-top:10px;
+    width:50%;
+    background:#007bff;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>APLIKASI KASIR SUPERMARKET</h2>
+
+<form id="formKasir">
+<input type="text" id="nama" placeholder="Nama Barang" required>
+
+<input type="number" id="harga" placeholder="Harga" required>
+
+<input type="number" id="jumlah" placeholder="Jumlah" required>
+
+<button type="submit">Tambah</button>
+</form>
+
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Barang</th>
+<th>Harga</th>
+<th>Jumlah</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+
+<tbody id="dataBarang">
+
+</tbody>
+
+</table>
+
+<div class="total">
+Total : Rp <span id="total">0</span>
+</div>
+
+<button class="bayar" onclick="bayar()">
+Bayar
+</button>
+
+</div>
+
+<script>
+
+let no=1;
+let total=0;
+
+document.getElementById("formKasir").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let nama=document.getElementById("nama").value;
+let harga=parseInt(document.getElementById("harga").value);
+let jumlah=parseInt(document.getElementById("jumlah").value);
+
+let subtotal=harga*jumlah;
+
+total+=subtotal;
+
+let tabel=document.getElementById("dataBarang");
+
+tabel.innerHTML+=`
+<tr>
+<td>${no++}</td>
+<td>${nama}</td>
+<td>Rp ${harga.toLocaleString()}</td>
+<td>${jumlah}</td>
+<td>Rp ${subtotal.toLocaleString()}</td>
+</tr>
+`;
+
+document.getElementById("total").innerHTML=total.toLocaleString();
+
+document.getElementById("formKasir").reset();
+
+});
+
+function bayar(){
+
+if(total==0){
+alert("Belum ada transaksi.");
+return;
+}
+
+let uang=prompt("Masukkan uang pembayaran");
+
+if(uang==null)return;
+
+uang=parseInt(uang);
+
+if(uang<total){
+
+alert("Uang kurang!");
+
+}else{
+
+let kembali=uang-total;
+
+alert(
+"Total : Rp "+total.toLocaleString()+
+"\nBayar : Rp "+uang.toLocaleString()+
+"\nKembali : Rp "+kembali.toLocaleString()
+);
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

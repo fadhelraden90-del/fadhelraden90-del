@@ -1,0 +1,56 @@
+body{
+    background-color: rgb(237, 234, 234);
+}
+
+nav {
+    background-color: white;
+    display: flex;
+}
+
+ul li{
+    display: inline;
+    margin-right: 25px;
+}
+
+.nav{
+    color: white;
+    background-color: black;
+    margin-left: 178px;
+    border-radius: 10px;
+}
+
+.logo{
+    margin-left: 170px;
+    margin-right: 60px;
+}
+
+.header{
+    display: flex;
+    margin-left: 25%;
+}
+
+.Email{
+    display: flex;
+}
+
+.behance{
+    margin-left: 55px;
+}
+
+.Download{
+    display: flex;
+}
+
+.download{
+    background-color: rgb(254, 223, 41);
+    padding: 0 15px;
+    border-radius: 10px;
+}
+
+.hire{
+    margin-left: 55px;
+    background-color: black;
+    color: white;
+    padding: 0 15px;
+    border-radius: 10px;
+}
